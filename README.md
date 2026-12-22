@@ -20,11 +20,11 @@ limitation** covers features the DCP-T300 hardware cannot provide.
 | ARM64 CUPS queue installation, updates, and removal | Implemented | The installer detects the Brother DCP-T300 USB connection directly, and the uninstaller removes the ARM64 queue and files. |
 | PDF-to-printer conversion from Terminal | Implemented | Converts a PDF to a raw print job using the macOS rasterizer and ARM64 encoder. |
 | PWG Raster and Apple Raster input | Implemented | The encoder produced the expected output for full-page, single-sided Letter samples at 300 dpi. |
-| Multipage jobs and multiple copies | WIP | Multipage encoding and CUPS copy handling are implemented. Physical printing still needs verification. |
+| Multipage jobs and multiple copies | Implemented | Two collated copies of a two-page monochrome PDF printed in order on US Letter at 300 dpi through the ARM64 CUPS queue. |
 | A4, Legal, Executive, A5, A6, envelopes, and small sheets | WIP | Available in the CUPS queue. Physical printing still needs verification. |
 | Borderless monochrome printing | WIP | Available for Letter, A4, A6, and supported small sheets. Physical printing still needs verification. |
 | Monochrome printing at 600 dpi | WIP | Experimental encoding. Physical output and halftoning still need verification. |
-| Color on plain US Letter at 300 dpi | WIP | A raw USB sample printed successfully. Color accuracy and printing from the macOS dialog still need verification. |
+| Color on plain US Letter at 300 dpi | WIP | The sample printed over raw USB and through the ARM64 CUPS queue from Terminal. Color accuracy and printing from the macOS dialog still need verification. |
 | Nozzle check and all-head cleaning | WIP | The generated commands match the Intel filter output. Testing on the printer is pending. |
 | Ink-level refresh | WIP | Simulated replies matched the Intel filter. The USB reply from the printer still needs verification. |
 | Printer Utility integration | WIP | The app is available. Launching it from System Settings still needs verification. |
@@ -201,9 +201,10 @@ the A4 path at 300 dpi.
 
 The color mode uses four ink planes and the observed 51-pass schedule for
 plain US Letter at 300 dpi. It uses an independent CMYK conversion and
-ordered dithering. The color sample printed successfully on the DCP-T300
-over USB as a raw job. Color accuracy against the Intel driver and printing
-in color from the macOS print dialog still need verification.
+ordered dithering. The color sample printed on the DCP-T300 both as a raw
+USB job and as a PDF submitted to the ARM64 CUPS queue from Terminal.
+Color accuracy against the Intel driver and printing in color from the macOS
+print dialog still need verification.
 
 Open [the color sample](captures/color-test.pdf) in Preview, select
 **US Letter** with margins and color on the ARM64 queue, and leave the
@@ -300,8 +301,10 @@ Three-page blank jobs matched the Intel output byte for byte at both 300 and
 600 dpi. Marked jobs at both resolutions matched the page and band counts.
 Blank page setup and feed commands also matched for borderless Letter and all
 four envelope sizes. The CUPS chain generated those paper sizes at both
-resolutions and produced a two-copy job on Letter. These additions still
-need physical verification.
+resolutions. The ARM64 CUPS queue printed two collated copies of a
+two-page monochrome PDF on Letter at 300 dpi, with pages in order in each
+copy. The 600 dpi, borderless, and envelope modes still need physical
+verification.
 
 For 15 additional paper choices including A4 and Legal, blank pages matched
 Intel byte for byte at both resolutions. Marked pages matched feed commands,
