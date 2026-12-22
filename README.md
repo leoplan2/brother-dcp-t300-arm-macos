@@ -17,7 +17,7 @@ limitation** covers features the DCP-T300 hardware cannot provide.
 | Feature | Status | Current support |
 | --- | --- | --- |
 | USB monochrome printing on US Letter at 300 dpi | Implemented | Verified on paper over USB and from the macOS 27.3 print dialog. |
-| ARM64 CUPS queue installation and updates | Implemented | The installer uses the USB connection from the existing Brother queue. |
+| ARM64 CUPS queue installation, updates, and removal | Implemented | The installer detects the Brother DCP-T300 USB connection directly, and the uninstaller removes the ARM64 queue and files. |
 | PDF-to-printer conversion from Terminal | Implemented | Converts a PDF to a raw print job using the macOS rasterizer and ARM64 encoder. |
 | PWG Raster and Apple Raster input | Implemented | The encoder produced the expected output for full-page, single-sided Letter samples at 300 dpi. |
 | Multipage jobs and multiple copies | WIP | Multipage encoding and CUPS copy handling are implemented. Physical printing still needs verification. |
@@ -42,9 +42,10 @@ limitation** covers features the DCP-T300 hardware cannot provide.
 
 ## Add the printer to macOS
 
-Connect the printer over USB. The installer uses the USB connection from the
-existing `Brother_DCP_T300` queue. From the project directory, run the
-installer in Terminal with the Xcode Command Line Tools installed.
+Connect the printer over USB. The installer detects the DCP-T300 USB
+connection directly, so the original Brother driver and queue are not
+required. From the project directory, run the installer in Terminal with
+the Xcode Command Line Tools installed.
 
 ```sh
 sh install_queue.sh
@@ -59,7 +60,18 @@ after CUPS accepts the queue. Open
 **Brother DCP-T300 ARM64** in the print dialog.
 
 Run `sh install_queue.sh --update` to refresh an existing ARM64 queue
-connected to the same printer.
+connected to the same printer. If the printer is not detected, an update
+reuses the USB device URI already stored on the ARM64 queue.
+
+## Remove the printer from macOS
+
+Run the uninstaller from the project directory. It removes the ARM64 CUPS
+queue, the installed filters, the utility app, and the queue's PPD files.
+The original Brother driver and queues, if present, are left unchanged.
+
+```sh
+sh uninstall.sh
+```
 
 ## Full-page raster input
 
